@@ -33,7 +33,8 @@ def encode_png(width, height, rgb):
     ihdr = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
     return (b"\x89PNG\r\n\x1a\n"
             + _chunk(b"IHDR", ihdr)
-            + _chunk(b"IDAT", zlib.compress(raw, 9)  # flat shapes compress far under 1 MiB)
+            # flat shapes compress far under the 1 MiB gate
+            + _chunk(b"IDAT", zlib.compress(raw, 9))
             + _chunk(b"IEND", b""))
 
 

@@ -180,11 +180,7 @@ def raccoon(c):
     arc(c, 728, 458, 30, 22, 15, 150, 7, INK)  # grin
     circ(c, 664, 466, 13, PINK)
     circ(c, 792, 466, 13, PINK)
-    # arms hugging the sack
-    line(c, [(668, 500), (624, 548)], 34, INK)
-    line(c, [(668, 500), (624, 548)], 24, GRAY)
-    line(c, [(776, 506), (700, 556)], 34, INK)
-    line(c, [(776, 506), (700, 556)], 24, GRAY)
+    # arms are drawn later, over the sack (see raccoon_arms)
 
 
 def snack_sack(c):
@@ -201,6 +197,16 @@ def snack_sack(c):
     line(c, [(676, 530), (706, 462)], 15, RED)
     line(c, [(684, 512), (696, 486)], 15, WHITE)
     paw_print(c, 632, 634, 20, bytes((166, 124, 72)))
+
+
+def raccoon_arms(c):
+    # drawn over the sack so the hug reads at a glance
+    line(c, [(668, 500), (618, 556)], 34, INK)
+    line(c, [(668, 500), (618, 556)], 24, GRAY)
+    circ(c, 614, 562, 17, GRAY_DARK)
+    line(c, [(776, 506), (700, 564)], 34, INK)
+    line(c, [(776, 506), (700, 564)], 24, GRAY)
+    circ(c, 696, 570, 17, GRAY_DARK)
 
 
 def dog(c):
@@ -260,6 +266,13 @@ def dog(c):
     circ(c, 388, 540, 24, INK)
     circ(c, 388, 540, 19, MOON)
     paw_print(c, 388, 542, 11, WOOD_DARK)
+    # tilted night-guard cap with a paw badge: he is on duty, sort of
+    poly(c, [(300, 316), (316, 248), (462, 248), (478, 316)], INK)
+    poly(c, [(310, 310), (324, 258), (454, 258), (468, 310)], NIGHT)
+    ell(c, 389, 318, 104, 20, INK)
+    ell(c, 389, 314, 104, 18, bytes((52, 72, 120)))
+    circ(c, 389, 282, 21, MOON)
+    paw_print(c, 389, 284, 11, WOOD_DARK)
     # proud little hearts
     heart(c, 356, 208, 24, RED)
     heart(c, 548, 232, 20, PINK)
@@ -291,5 +304,6 @@ def draw(c):
     cookie_jar(c)
     raccoon(c)
     snack_sack(c)
+    raccoon_arms(c)
     dog(c)
     floor_story(c)
